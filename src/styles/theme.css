@@ -45,21 +45,21 @@
   color: #809990;
 }
 
-.primary-nav a,
+.primary-nav button,
 .secondary-nav a {
   min-height: 46px;
   color: #9eb1ab;
   font-size: 14px;
 }
 
-.primary-nav a:hover,
+.primary-nav button:hover,
 .secondary-nav a:hover,
-.primary-nav a.active {
+.primary-nav button.active {
   color: #fff9eb;
   background: #ffffff12;
 }
 
-.primary-nav a.active {
+.primary-nav button.active {
   box-shadow: inset 3px 0 #dfa34f;
 }
 
@@ -330,6 +330,11 @@
   background: #ffd4aa;
 }
 
+.schedule-header .mode-pill.readonly {
+  color: #484c47;
+  background: #deddd5;
+}
+
 .section-kicker {
   font-size: 12px;
 }
@@ -415,20 +420,21 @@
   font-size: 12px;
 }
 
-.control-name strong {
+.control-title > strong {
   font-size: 16px;
 }
 
-.control-name small {
+.control-name > small {
   font-size: 11px;
 }
 
-.live-reading {
-  font-size: 11px;
-}
-
-.live-reading em {
+.runtime-state,
+.runtime-timing span {
   font-size: 10px;
+}
+
+.runtime-timing strong {
+  font-size: 11px;
 }
 
 .slider-limits {
@@ -473,7 +479,6 @@
 
 .monitoring-section {
   margin-top: 22px;
-  scroll-margin-top: 90px;
 }
 
 .monitoring-heading {
@@ -1017,4 +1022,3 @@
 .scrim {
   display: none;
 }
-

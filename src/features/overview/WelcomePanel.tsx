@@ -2,7 +2,7 @@ import { Icon } from '../../components/Icon'
 
 export function WelcomePanel() {
   return (
-    <section className="welcome">
+    <section className="welcome" id="overview">
       <div>
         <p className="eyebrow">Thursday, 30 July · 10:42 AM</p>
         <h1>Good morning, Alex</h1>

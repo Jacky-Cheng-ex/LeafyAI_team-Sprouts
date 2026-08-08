@@ -2,21 +2,31 @@ import type { IconName } from '../components/Icon'
 
 export type AlertDecision = 'pending' | 'authorized' | 'rejected'
 
-export type ControlKey = 'fan' | 'light' | 'ph' | 'ec'
+export type UserRole = 'viewer' | 'operator'
 
-export type ControlValues = Record<ControlKey, number>
+export type ControlKey = 'fan' | 'light' | 'water' | 'ph' | 'ec'
+
+export type ControlValue = {
+  enabled: boolean
+  duration: number
+  elapsedSeconds: number
+  remainingSeconds: number
+  nextStartSeconds: number
+}
+
+export type ControlValues = Record<ControlKey, ControlValue>
 
 export type ControlSetting = {
   label: string
   description: string
-  liveValue: string
-  liveNote: string
   alert?: boolean
   icon: IconName
   min: number
   max: number
   step: number
-  unit: string
+  durationUnit: 'min' | 'sec'
+  restartDelaySeconds: number
+  risk: 'low' | 'medium' | 'high'
   tone: string
 }
 

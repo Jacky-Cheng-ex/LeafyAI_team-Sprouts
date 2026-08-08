@@ -9,7 +9,9 @@ type SchedulePanelProps = {
   manualMode: boolean
   controls: ControlValues
   saved: boolean
-  onChangeControl: (key: ControlKey, value: number) => void
+  canControl: boolean
+  onChangeControlDuration: (key: ControlKey, value: number) => void
+  onToggleControl: (key: ControlKey) => void
   onEnableManualMode: () => void
   onResetSchedule: () => void
   onSaveManualSettings: () => void
@@ -20,7 +22,9 @@ export function SchedulePanel({
   manualMode,
   controls,
   saved,
-  onChangeControl,
+  canControl,
+  onChangeControlDuration,
+  onToggleControl,
   onEnableManualMode,
   onResetSchedule,
   onSaveManualSettings,
@@ -33,9 +37,11 @@ export function SchedulePanel({
           <h2>Sweet basil · Vegetative Week 5</h2>
           <p>Growth-optimised targets with unattended safety guardrails</p>
         </div>
-        <div className={`mode-pill ${manualMode ? 'manual' : ''}`}>
-          <i />
-          {manualMode ? 'Manual override active' : 'Safety guardrails active'}
+        <div className={`mode-pill ${!canControl ? 'readonly' : manualMode ? 'manual' : ''}`}>
+          {!canControl ? <Icon name="lock" size={13} /> : <i />}
+          {!canControl
+            ? 'Viewer · controls locked'
+            : manualMode ? 'Manual override active' : 'Safety guardrails active'}
         </div>
       </div>
 
@@ -52,13 +58,20 @@ export function SchedulePanel({
           <h3>{manualMode ? 'Manual override settings' : 'Schedule targets & live response'}</h3>
           <p>
             {manualMode
-              ? 'Manual values remain active until you return control to the safe schedule.'
-              : 'Targets adapt within safety limits. Manual control overrides automatic responses.'}
+              ? 'Power states and timers remain active until you return control to the safe schedule.'
+              : 'KP303 outlets use timed on/off control. Manual control overrides automatic responses.'}
           </p>
         </div>
         {!manualMode && (
-          <button className="outline-button" type="button" onClick={onEnableManualMode}>
-            Take manual control
+          <button
+            className="outline-button"
+            type="button"
+            disabled={!canControl}
+            onClick={onEnableManualMode}
+            title={canControl ? undefined : 'Advanced operator access required'}
+          >
+            {!canControl && <Icon name="lock" size={14} />}
+            {canControl ? 'Take manual control' : 'View only'}
           </button>
         )}
       </div>
@@ -70,7 +83,9 @@ export function SchedulePanel({
             setting={controlSettings[key]}
             value={controls[key]}
             manualMode={manualMode}
-            onChange={onChangeControl}
+            canControl={canControl}
+            onChangeDuration={onChangeControlDuration}
+            onToggle={onToggleControl}
             key={key}
           />
         ))}

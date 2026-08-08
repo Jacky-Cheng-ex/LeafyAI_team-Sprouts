@@ -3,6 +3,7 @@ import type { AlertDecision } from '../../types/dashboard'
 
 type AlertPanelProps = {
   decision: AlertDecision
+  canControl: boolean
   onDecision: (decision: AlertDecision) => void
 }
 
@@ -51,7 +52,7 @@ const alertContent: Record<AlertDecision, AlertContent> = {
   },
 }
 
-export function AlertPanel({ decision, onDecision }: AlertPanelProps) {
+export function AlertPanel({ canControl, decision, onDecision }: AlertPanelProps) {
   const content = alertContent[decision]
 
   return (
@@ -74,10 +75,17 @@ export function AlertPanel({ decision, onDecision }: AlertPanelProps) {
       <div className="alert-actions">
         {decision === 'pending' ? (
           <>
-            <button className="authorize-action" type="button" onClick={() => onDecision('authorized')}>
-              Authorize response <Icon name="check" size={14} />
+            <button
+              className="authorize-action"
+              type="button"
+              disabled={!canControl}
+              onClick={() => onDecision('authorized')}
+              title={canControl ? undefined : 'Advanced operator access required'}
+            >
+              {canControl ? 'Authorize response' : 'Advanced access required'}
+              <Icon name={canControl ? 'check' : 'lock'} size={14} />
             </button>
-            <button type="button" onClick={() => onDecision('rejected')}>Reject</button>
+            <button type="button" disabled={!canControl} onClick={() => onDecision('rejected')}>Reject</button>
           </>
         ) : (
           <>
@@ -85,7 +93,7 @@ export function AlertPanel({ decision, onDecision }: AlertPanelProps) {
               <Icon name={content.resultIcon!} size={14} />
               {content.resultText}
             </div>
-            <button type="button" onClick={() => onDecision('pending')}>{content.reviewLabel}</button>
+            <button type="button" disabled={!canControl} onClick={() => onDecision('pending')}>{content.reviewLabel}</button>
           </>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Icon } from './Icon'
 
 type AppSidebarProps = {
@@ -6,14 +7,41 @@ type AppSidebarProps = {
 }
 
 const primaryLinks = [
-  { href: '#overview', icon: 'grid' as const, label: 'Overview' },
-  { href: '#alerts', icon: 'alert' as const, label: 'Alerts', badge: '1' },
-  { href: '#schedule', icon: 'schedule' as const, label: 'Schedule' },
-  { href: '#monitoring', icon: 'activity' as const, label: 'Monitoring' },
-  { href: '#devices', icon: 'device' as const, label: 'Devices' },
+  { target: '#overview', icon: 'grid' as const, label: 'Overview' },
+  { target: '#alerts', icon: 'alert' as const, label: 'Alerts', badge: '1' },
+  { target: '#schedule', icon: 'schedule' as const, label: 'Schedule' },
+  { target: '#monitoring', icon: 'activity' as const, label: 'Monitoring' },
+  { target: '#devices', icon: 'device' as const, label: 'Devices' },
 ]
 
 export function AppSidebar({ open, onClose }: AppSidebarProps) {
+  const [activeTarget, setActiveTarget] = useState('#overview')
+
+  const navigateTo = (targetSelector: string) => {
+    setActiveTarget(targetSelector)
+    onClose()
+
+    if (window.location.hash) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+    }
+
+    window.requestAnimationFrame(() => {
+      const target = document.querySelector<HTMLElement>(targetSelector)
+      const topbar = document.querySelector<HTMLElement>('.topbar')
+
+      if (!target) return
+
+      const navbarHeight = topbar?.getBoundingClientRect().height ?? 72
+      const targetTop = target.getBoundingClientRect().top + window.scrollY
+      const safeGap = 24
+
+      window.scrollTo({
+        top: Math.max(0, targetTop - navbarHeight - safeGap),
+        behavior: 'smooth',
+      })
+    })
+  }
+
   return (
     <>
       <aside className={open ? 'sidebar open' : 'sidebar'}>
@@ -32,12 +60,17 @@ export function AppSidebar({ open, onClose }: AppSidebarProps) {
         </div>
 
         <nav className="primary-nav" aria-label="Primary navigation">
-          {primaryLinks.map(({ href, icon, label, badge }, index) => (
-            <a className={index === 0 ? 'active' : undefined} href={href} onClick={onClose} key={href}>
+          {primaryLinks.map(({ target, icon, label, badge }) => (
+            <button
+              className={activeTarget === target ? 'active' : undefined}
+              type="button"
+              onClick={() => navigateTo(target)}
+              key={target}
+            >
               <Icon name={icon} />
               {label}
               {badge && <span className="nav-alert-count">{badge}</span>}
-            </a>
+            </button>
           ))}
         </nav>
 

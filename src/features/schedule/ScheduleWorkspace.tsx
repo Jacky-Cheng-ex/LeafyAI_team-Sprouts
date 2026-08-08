@@ -5,9 +5,10 @@ import { useScheduleControls } from './useScheduleControls'
 
 type ScheduleWorkspaceProps = {
   decision: AlertDecision
+  canControl: boolean
 }
 
-export function ScheduleWorkspace({ decision }: ScheduleWorkspaceProps) {
+export function ScheduleWorkspace({ canControl, decision }: ScheduleWorkspaceProps) {
   const schedule = useScheduleControls()
 
   return (
@@ -17,12 +18,15 @@ export function ScheduleWorkspace({ decision }: ScheduleWorkspaceProps) {
         manualMode={schedule.manualMode}
         controls={schedule.controls}
         saved={schedule.saved}
-        onChangeControl={schedule.changeControl}
+        canControl={canControl}
+        onChangeControlDuration={schedule.changeControlDuration}
+        onToggleControl={schedule.toggleControl}
         onEnableManualMode={schedule.enableManualMode}
         onResetSchedule={schedule.resetSchedule}
         onSaveManualSettings={schedule.saveManualSettings}
       />
       <ScheduleSidebar
+        canControl={canControl}
         recommendationApplied={schedule.recommendationApplied}
         onToggleRecommendation={schedule.toggleRecommendation}
       />

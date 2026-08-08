@@ -2,10 +2,11 @@ import { Icon } from '../../components/Icon'
 
 type ScheduleSidebarProps = {
   recommendationApplied: boolean
+  canControl: boolean
   onToggleRecommendation: () => void
 }
 
-export function ScheduleSidebar({ recommendationApplied, onToggleRecommendation }: ScheduleSidebarProps) {
+export function ScheduleSidebar({ canControl, recommendationApplied, onToggleRecommendation }: ScheduleSidebarProps) {
   return (
     <aside className="side-stack">
       <section className="panel cycle-panel">
@@ -34,15 +35,22 @@ export function ScheduleSidebar({ recommendationApplied, onToggleRecommendation 
         </span>
         <div>
           <span>{recommendationApplied ? 'Authorized for today’s schedule' : 'Recommendation · Authorization required'}</span>
-          <h3>{recommendationApplied ? 'Light will reduce to 76% at 4 PM' : 'Temporarily reduce light from 82% to 76%'}</h3>
+          <h3>{recommendationApplied ? 'Today’s light cycle will end 30 min earlier' : 'Shorten today’s light cycle by 30 min'}</h3>
           <p>
             {recommendationApplied
-              ? 'The safe schedule will restore the basil growth target when leaf temperature stabilises.'
-              : 'Based on rising leaf temperature. This protects basil during the unattended window without slowing growth.'}
+              ? 'The KP303 outlet will switch the light off after 690 min. The normal 720 min cycle returns tomorrow.'
+              : 'Based on rising leaf temperature. This uses the KP303 timer without implying unsupported dimming control.'}
           </p>
-          <button type="button" onClick={onToggleRecommendation}>
-            {recommendationApplied ? 'Revoke authorization' : 'Authorize schedule change'}
-            <Icon name={recommendationApplied ? 'x' : 'arrow'} size={14} />
+          <button
+            type="button"
+            disabled={!canControl}
+            onClick={onToggleRecommendation}
+            title={canControl ? undefined : 'Advanced operator access required'}
+          >
+            {canControl
+              ? recommendationApplied ? 'Revoke authorization' : 'Authorize schedule change'
+              : 'Advanced access required'}
+            <Icon name={canControl ? recommendationApplied ? 'x' : 'arrow' : 'lock'} size={14} />
           </button>
         </div>
       </section>
@@ -51,8 +59,8 @@ export function ScheduleSidebar({ recommendationApplied, onToggleRecommendation 
         <span className="clock-icon"><Icon name="clock" size={20} /></span>
         <div>
           <span>Next scheduled change</span>
-          <strong>{recommendationApplied ? 'Light reduced to 76%' : 'Lights off'}</strong>
-          <small>{recommendationApplied ? 'Today at 4:00 PM · safety adjustment' : 'Today at 6:00 PM · in 7h 18m'}</small>
+          <strong>{recommendationApplied ? 'Light off 30 min early' : 'Light off'}</strong>
+          <small>{recommendationApplied ? 'Today at 5:30 PM · safety adjustment' : 'Today at 6:00 PM · in 7h 18m'}</small>
         </div>
         <Icon name="chevron" size={16} />
       </section>

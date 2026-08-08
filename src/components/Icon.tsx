@@ -15,6 +15,7 @@ export type IconName =
   | 'grid'
   | 'help'
   | 'leaf'
+  | 'lock'
   | 'menu'
   | 'minus'
   | 'more'
@@ -41,6 +42,7 @@ const paths: Record<IconName, ReactNode> = {
   grid: <path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z" />,
   help: <path d="M9.1 9a3 3 0 1 1 4.6 2.5c-1.3.8-1.7 1.5-1.7 2.5m0 4h.01M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0Z" />,
   leaf: <path d="M20.5 3.5C12 3 5 6 4 13c-.7 4.5 3.7 7.8 7.6 5.6C16 16 17 10 20.5 3.5ZM4 21c2-6 6-9 12-12" />,
+  lock: <path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   minus: <path d="M5 12h14" />,
   more: <path d="M5 12h.01M12 12h.01M19 12h.01" />,

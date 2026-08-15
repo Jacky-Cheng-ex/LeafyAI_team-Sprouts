@@ -29,6 +29,15 @@
     grid-template-columns: 1fr;
   }
 
+  .ec-dose-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ec-live-panel {
+    border-top: 1px solid #d8ddd7;
+    border-left: 0;
+  }
+
   .monitoring-grid {
     grid-template-columns: 1fr;
   }
@@ -186,6 +195,11 @@
 
   .side-stack {
     grid-template-columns: 1fr;
+  }
+
+  .ec-dose-header {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .next-event {
@@ -394,6 +408,20 @@
 
   .manual-actions {
     flex-wrap: wrap;
+  }
+
+  .ec-settings,
+  .ec-live-panel {
+    padding: 18px 15px;
+  }
+
+  .ec-setting-row {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .ec-stepper {
+    width: 100%;
   }
 
   .save-note {

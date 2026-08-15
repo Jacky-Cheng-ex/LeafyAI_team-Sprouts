@@ -1,12 +1,14 @@
 import { Icon } from '../../components/Icon'
-import { monitorLabels, selectedSnapshot, trendSeries } from '../../data/dashboard'
-import type { MonitorRange } from '../../types/dashboard'
+import { monitorLabels } from '../../data/dashboard'
+import type { MonitorRange, TrendSeries } from '../../types/dashboard'
 
 type TrendPanelProps = {
   range: MonitorRange
+  series: TrendSeries[]
+  snapshot: string
 }
 
-export function TrendPanel({ range }: TrendPanelProps) {
+export function TrendPanel({ range, series, snapshot }: TrendPanelProps) {
   return (
     <article className="panel trend-panel">
       <div className="trend-panel-head">
@@ -16,7 +18,7 @@ export function TrendPanel({ range }: TrendPanelProps) {
         </div>
         <div className="selected-snapshot">
           <span>Selected point</span>
-          <strong>{selectedSnapshot[range]}</strong>
+          <strong>{snapshot}</strong>
         </div>
       </div>
 
@@ -27,24 +29,24 @@ export function TrendPanel({ range }: TrendPanelProps) {
       </div>
 
       <div className="trend-rows">
-        {trendSeries.map((series) => (
-          <div className={series.alert ? 'trend-row alert' : 'trend-row'} key={series.label}>
+        {series.map((trend) => (
+          <div className={trend.alert ? 'trend-row alert' : 'trend-row'} key={trend.label}>
             <div className="trend-label">
-              <i className={series.tone} />
-              <span>{series.label}<small>Target {series.target}</small></span>
-              <strong>{series.value}</strong>
+              <i className={trend.tone} />
+              <span>{trend.label}<small>Target {trend.target}</small></span>
+              <strong>{trend.value}</strong>
             </div>
-            <div className={`spark-chart ${series.tone}`}>
+            <div className={`spark-chart ${trend.tone}`}>
               <svg
                 viewBox="0 0 600 42"
                 preserveAspectRatio="none"
                 role="img"
-                aria-label={`${series.label} trend, current value ${series.value}`}
+                aria-label={`${trend.label} trend, current value ${trend.value}`}
               >
                 <rect className="target-band" x="0" y="13" width="600" height="16" rx="5" />
-                <path d={series.path} />
+                <path d={trend.path} />
                 <line className="selected-line" x1="456" y1="0" x2="456" y2="42" />
-                <circle cx="456" cy={series.pointY} r="4" />
+                <circle cx="456" cy={trend.pointY} r="4" />
               </svg>
             </div>
           </div>

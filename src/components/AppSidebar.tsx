@@ -10,6 +10,7 @@ const primaryLinks = [
   { target: '#overview', icon: 'grid' as const, label: 'Overview' },
   { target: '#alerts', icon: 'alert' as const, label: 'Alerts', badge: '1' },
   { target: '#schedule', icon: 'schedule' as const, label: 'Schedule' },
+  { target: '#ec-dose', icon: 'trend' as const, label: 'EC dosing' },
   { target: '#monitoring', icon: 'activity' as const, label: 'Monitoring' },
   { target: '#devices', icon: 'device' as const, label: 'Devices' },
 ]

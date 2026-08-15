@@ -4,9 +4,11 @@ import { monitorRanges } from '../../data/dashboard'
 import type { MonitorRange } from '../../types/dashboard'
 import { CameraPanel } from './CameraPanel'
 import { TrendPanel } from './TrendPanel'
+import { useMonitoringHistory } from './useMonitoringData'
 
 export function MonitoringSection() {
   const [range, setRange] = useState<MonitorRange>('24H')
+  const monitoring = useMonitoringHistory(range)
 
   return (
     <section className="monitoring-section" id="monitoring">
@@ -32,7 +34,7 @@ export function MonitoringSection() {
 
       <div className="monitoring-grid">
         <CameraPanel />
-        <TrendPanel range={range} />
+        <TrendPanel range={range} series={monitoring.series} snapshot={monitoring.snapshot} />
       </div>
     </section>
   )

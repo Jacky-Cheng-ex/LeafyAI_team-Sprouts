@@ -4,7 +4,7 @@ export type AlertDecision = 'pending' | 'authorized' | 'rejected'
 
 export type UserRole = 'viewer' | 'operator'
 
-export type ControlKey = 'fan' | 'light' | 'water' | 'ph' | 'ec'
+export type ControlKey = 'fan' | 'light' | 'water' | 'ph'
 
 export type ControlValue = {
   enabled: boolean

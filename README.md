@@ -10,14 +10,22 @@ A responsive React dashboard for monitoring and safely operating a Sweet basil g
 - `npm run build` — type-check and create a production build
 - `npm run preview` — serve the production build locally
 
+## Backend connection
+
+Copy `.env.example` to `.env.local` and set `VITE_API_BASE_URL` when the backend is available. Leaving it empty keeps the current demo-data behavior.
+
+The typed REST client lives under `src/api/`. See [docs/backend-api.md](docs/backend-api.md) for the endpoint list, request bodies, response schemas, units, and example payloads.
+
 ## Source structure
 
 ```text
 src/
+├── api/                 Typed backend contracts and REST client
 ├── components/          Shared shell and visual primitives
 ├── data/                Static dashboard configuration and sample data
 ├── features/
 │   ├── alerts/          Human authorization workflow
+│   ├── ec-dose/         EC dosing controls and live controller data
 │   ├── monitoring/      Camera and synchronized trends
 │   ├── overview/        Welcome and greenhouse health summary
 │   └── schedule/        Adaptive schedule and manual controls

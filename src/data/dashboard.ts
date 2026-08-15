@@ -36,16 +36,9 @@ export const scheduledValues: ControlValues = {
     remainingSeconds: 0,
     nextStartSeconds: 15 * 60,
   },
-  ec: {
-    enabled: false,
-    duration: 8,
-    elapsedSeconds: 0,
-    remainingSeconds: 0,
-    nextStartSeconds: 45 * 60,
-  },
 }
 
-export const controlKeys: ControlKey[] = ['fan', 'light', 'water', 'ph', 'ec']
+export const controlKeys: ControlKey[] = ['fan', 'light', 'water', 'ph']
 
 export const controlSettings: Record<ControlKey, ControlSetting> = {
   fan: {
@@ -95,19 +88,6 @@ export const controlSettings: Record<ControlKey, ControlSetting> = {
     restartDelaySeconds: 15 * 60,
     risk: 'high',
     tone: 'violet',
-  },
-  ec: {
-    label: 'EC Dose',
-    description: 'TP-Link Kasa KP303 · dosing pulse',
-    alert: true,
-    icon: 'trend',
-    min: 1,
-    max: 60,
-    step: 1,
-    durationUnit: 'sec',
-    restartDelaySeconds: 45 * 60,
-    risk: 'high',
-    tone: 'blue',
   },
 }
 
